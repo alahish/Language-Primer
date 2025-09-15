@@ -31,12 +31,13 @@ def get_students():
     return: Array of student objects
     """
     # TODO: (sample response below)
+    # Note: These are sample hardcoded values, in your implementation you must handle ANY name
     return jsonify([
         {"id": 1, "name": "Alice"},
         {"id": 2, "name": "Bob"},
         {"id": 3, "name": "Charlie"},
         {"id": 4, "name": "David"},
-        {"id": 5, "name": "Eve"},
+        {"id": 5, "name": "Eve"}
     ])
 
 @app.route('/api/groups', methods=['POST'])
@@ -47,13 +48,14 @@ def create_group():
     param members: Array of member names (from request body)
     return: The created group object
     """
-    
+
     # Getting the request body (DO NOT MODIFY)
     group_data = request.json
     group_name = group_data.get("groupName")
     group_members = group_data.get("members")
     
     # TODO: implement storage of a new group and return their info (sample response below)
+    # Note: New students can be created from creating a group, how this is handled is up to you
 
     return jsonify({
         "id": 3,
