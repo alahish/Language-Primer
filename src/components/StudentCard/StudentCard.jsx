@@ -20,7 +20,7 @@ const StudentCard = ({ name, id, openModal }) => {
       >
         {id} - {name}
       </Typography>
-      <Button color='secondary' onClick={() => openModal(name)}>
+      <Button color='secondary' onClick={() => openModal(id)}>
         <AddCircleIcon />
       </Button>
     </Box>

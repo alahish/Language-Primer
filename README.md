@@ -18,7 +18,7 @@ If the link to the Typescript tutorial does not work, please refer to `tutorial.
 
 1. Fill in the backend found in the `server` directory, The frontend is completed and does not need any modifications. You can choose to complete this in Python or Typescript. If you opt for Python, you will only need to edit `server/server.py` and if you opt for Typescript, you will only need to edit `server/server.js`. Follow the instructions inside that file to fill in each of the routes.
 
-2. Your friend Beau has created a new function on the frontend to add students to a group. He's stated that it makes a PUT request to the URL `/api/groups/{groupId}/add`, with the student's name in the request body. Create a backend route to handle this new functionality (_Refer to StudentList.jsx_)
+2. Your friend Beau has created a new function on the "Students" tab to add students to a group. He's stated that it makes a PUT request to `/api/groups/{groupId}/add`, with the student's id in the request body. Only existing students (already created from groups) can be added, and they cannot be added to a group they’re already in. Create a backend route to handle this new functionality (_Refer to StudentList.jsx_)
 
 3. Then, run the application as per the instructions below to ensure it works. **In order to achieve full marks** for this exercise, you must identify one edge-case that has not been clarified in this primer and explain what design decision you made for this edge-case.
 

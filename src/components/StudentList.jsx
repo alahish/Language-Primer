@@ -15,11 +15,11 @@ import StudentCard from "./StudentCard/StudentCard";
 const Students = () => {
   const [students, setStudents] = useState([]);
   const [groups, setGroups] = useState([]);
-  const [data, setData] = useState({ student: "", groupId: "" });
+  const [data, setData] = useState({ studentId: "", groupId: "" });
   const [modalOpen, setModalOpen] = useState(false);
 
-  const openModal = (studentName) => {
-    let newData = { ...data, student: studentName };
+  const openModal = (studentId) => {
+    let newData = { ...data, studentId: studentId };
     console.log(newData);
     setData(newData);
     setModalOpen(true);
@@ -33,7 +33,7 @@ const Students = () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ studentName: data["student"] }),
+      body: JSON.stringify({ studentId: data["studentId"] }),
     })
       .then((response) => response.json())
       .catch((error) => console.error("Error creating group:", error));
@@ -125,7 +125,7 @@ const Students = () => {
             onClick={() => {
               joinGroup();
               setModalOpen(false);
-              setData({ student: "", groupId: "" });
+              setData({ studentId: "", groupId: "" });
             }}
             variant='contained'
             sx={{ mt: 2, mr: 1 }}
@@ -135,7 +135,7 @@ const Students = () => {
           <Button
             onClick={() => {
               setModalOpen(false);
-              setData({ student: "", groupId: "" });
+              setData({ studentId: "", groupId: "" });
             }}
             variant='outlined'
             sx={{ mt: 2 }}
