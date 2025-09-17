@@ -1,0 +1,38 @@
+name: Dryrun tests
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout student repo
+        uses: actions/checkout@v4
+
+      # Checkout hidden test repo
+      - name: Checkout test repo
+        uses: actions/checkout@v4
+        with:
+          repository: your-org/hidden-tests
+          token: ${{ secrets.HIDDEN_REPO_TOKEN }}
+          path: hidden-tests
+
+      # Set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Install dependencies
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r hidden-tests/requirements.txt
+          pip install pytest
+
+      # Run hidden tests quietly
+      - name: Run tests
+        run: |
+          pytest . --tb=no -q || exit 1
