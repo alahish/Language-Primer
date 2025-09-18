@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: unsw-cse-comp99-3900/25T3-Autotests
-          path: 25T3-Autotests
+          path: language-primer
 
       # Set up Python
       - name: Set up Python
@@ -32,4 +32,4 @@ jobs:
       # Run hidden tests quietly
       - name: Run tests
         run: |
-          pytest language-primer/test_api.py --tb=no -q || exit 1
+          pytest . --tb=no -q || exit 1
